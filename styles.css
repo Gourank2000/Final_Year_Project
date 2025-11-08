@@ -1,0 +1,13 @@
+/* Set the default font for the entire page */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.antialiased {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Ensure hidden pages are truly hidden */
+.page-container.hidden {
+    display: none;
+}

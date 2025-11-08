@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Go Travels - App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Feather Icons for UI -->
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+  <!-- Page 1: Login -->
+  <div id="page-login" class="page-container min-h-screen">
+    <div class="relative flex min-h-screen">
+      <button id="skip-btn" class="absolute top-4 right-6 z-20 text-sm font-medium text-gray-600 hover:text-black transition duration-200">
+        Skip
+      </button>
+
+      <!-- Left Panel (Image) -->
+      <div class="hidden md:block md:w-3/5 lg:w-3/5 relative">
+        <img
+          src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1771&q=80"
+          alt="Taj Mahal — Agra, India"
+          class="w-full h-screen object-cover min-h-[640px] max-h-[900px]"
+          width="1770"
+          height="1200"
+          loading="lazy"
+          onerror="this.onerror=null; this.src='https://placehold.co/1000x1200/cccccc/666666?text=India+Heritage';"
+        />
+        <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+      </div>
+
+      <!-- Right Panel (Login Form) -->
+      <div class="w-full md:w-2/5 lg:w-2/5 bg-white flex items-center justify-center p-8 md:p-12">
+        <div class="w-full max-w-sm">
+          <div class="flex items-center gap-2 mb-8">
+            <img src="https://source.unsplash.com/40x40/?india,flag" alt="logo" class="w-10 h-10 rounded-full object-cover"/>
+            <span class="text-xl font-semibold">Go Travels</span>
+          </div>
+
+          <h1 class="text-3xl font-bold text-gray-900 mb-2">Explore India</h1>
+          <p class="text-gray-600 mb-8">Discover the best destinations across India.</p>
+
+          <button id="google-btn" class="w-full bg-red-500 text-white py-2 rounded-md hover:bg-red-600 transition">Continue with Google</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: Dashboard -->
+  <div id="page-dashboard" class="page-container hidden min-h-screen bg-gray-100">
+    <nav class="bg-white shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <div class="flex items-center gap-3">
+            <img src="https://source.unsplash.com/32x32/?india" alt="logo" class="w-8 h-8 rounded-full object-cover"/>
+            <span class="font-semibold">Go Travels</span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <input id="search-input" type="search" placeholder="Search destinations..." class="px-3 py-1 border rounded-md focus:outline-none" />
+            <button id="plan-trip-btn" class="px-3 py-1 bg-blue-600 text-white rounded">Plan New Trip</button>
+            <button id="logout-btn" class="text-sm font-medium text-gray-600 hover:text-blue-600">Log Out</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+      <div class="md:flex md:items-center md:justify-between">
+        <div class="flex-1 min-w-0">
+          <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">Your Dashboard</h2>
+          <p class="mt-1 text-sm text-gray-500">Suggested Indian destinations</p>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">Suggested Indian Destinations</h3>
+        <div id="dest-grid" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <!-- 1 Taj Mahal, Agra -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="taj mahal agra">
+            <img src="https://images.unsplash.com/photo-1564507592333-c6065716c092?auto=format&fit=crop&w=1770&q=80" alt="Taj Mahal, Agra" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Taj+Mahal';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Taj Mahal — Agra</h4>
+              <p class="text-xs text-gray-500 mt-1">Uttar Pradesh</p>
+            </div>
+          </div>
+
+          <!-- 2 Jaipur -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="jaipur pink city rajasthan">
+            <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083e91?auto=format&fit=crop&w=1770&q=80" alt="Hawa Mahal, Jaipur" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Jaipur';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Jaipur — Pink City</h4>
+              <p class="text-xs text-gray-500 mt-1">Rajasthan</p>
+            </div>
+          </div>
+
+          <!-- 3 Varanasi -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="varanasi ganga uttar pradesh">
+            <img src="https://images.unsplash.com/photo-1520423608244-b2b51b369c64?auto=format&fit=crop&w=1770&q=80" alt="Varanasi Ghats" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Varanasi';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Varanasi — Ghats</h4>
+              <p class="text-xs text-gray-500 mt-1">Uttar Pradesh</p>
+            </div>
+          </div>
+
+          <!-- 4 New Delhi -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="delhi india gate new delhi">
+            <img src="https://images.unsplash.com/photo-1585506895315-38101a0b368a?auto=format&fit=crop&w=1770&q=80" alt="India Gate, Delhi" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Delhi';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">New Delhi — Monuments</h4>
+              <p class="text-xs text-gray-500 mt-1">Delhi</p>
+            </div>
+          </div>
+
+          <!-- 5 Goa -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="goa beaches">
+            <img src="https://images.unsplash.com/photo-1560179407-9f0e8add8f49?auto=format&fit=crop&w=1770&q=80" alt="Goa Beach" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Goa';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Goa — Beaches</h4>
+              <p class="text-xs text-gray-500 mt-1">Goa</p>
+            </div>
+          </div>
+
+          <!-- 6 Kerala (Backwaters) -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="kerala backwaters">
+            <img src="https://images.unsplash.com/photo-1559592413-b6d51421a721?auto=format&fit=crop&w=1770&q=80" alt="Kerala Backwaters" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Kerala';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Kerala — Backwaters</h4>
+              <p class="text-xs text-gray-500 mt-1">Kerala</p>
+            </div>
+          </div>
+
+          <!-- 7 Leh-Ladakh -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="leh ladakh jammu kashmir">
+            <img src="https://images.unsplash.com/photo-1542158097-9478f1d2d87e?auto=format&fit=crop&w=1770&q=80" alt="Leh-Ladakh landscape" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Leh-Ladakh';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Leh — Ladakh</h4>
+              <p class="text-xs text-gray-500 mt-1">Jammu & Kashmir</p>
+            </div>
+          </div>
+
+          <!-- 8 Rishikesh -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="rishikesh yoga adventure uttarakhand">
+            <img src="https://images.unsplash.com/photo-1561626315-9f0d52f750b3?auto=format&fit=crop&w=1770&q=80" alt="Rishikesh Ganga" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Rishikesh';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Rishikesh — Adventure & Yoga</h4>
+              <p class="text-xs text-gray-500 mt-1">Uttarakhand</p>
+            </div>
+          </div>
+
+          <!-- 9 Ooty -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="ooty nilgiris tamil nadu">
+            <img src="https://images.unsplash.com/photo-1616182219918-0212d11f6c2f?auto=format&fit=crop&w=1770&q=80" alt="Ooty Nilgiris" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Ooty';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Ooty — Nilgiris</h4>
+              <p class="text-xs text-gray-500 mt-1">Tamil Nadu</p>
+            </div>
+          </div>
+
+          <!-- 10 Darjeeling -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="darjeeling tea west bengal">
+            <img src="https://images.unsplash.com/photo-1576364134551-077114115160?auto=format&fit=crop&w=1770&q=80" alt="Darjeeling Tea Gardens" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Darjeeling';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Darjeeling — Tea Gardens</h4>
+              <p class="text-xs text-gray-500 mt-1">West Bengal</p>
+            </div>
+          </div>
+
+          <!-- 11 Hampi -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="hampi ruins karnataka">
+            <img src="https://images.unsplash.com/photo-1560370032-9626e2868c68?auto=format&fit=crop&w=1770&q=80" alt="Hampi ruins" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Hampi';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Hampi — Ancient Ruins</h4>
+              <p class="text-xs text-gray-500 mt-1">Karnataka</p>
+            </div>
+          </div>
+
+          <!-- 12 Udaipur -->
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden destination-card cursor-pointer" data-name="udaipur lakes palaces rajasthan">
+            <img src="https://images.unsplash.com/photo-1544971597-a3ab0d1c81e3?auto=format&fit=crop&w=1770&q=80" alt="Udaipur Lake Pichola" class="w-full h-40 object-cover pointer-events-none" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/666666?text=Udaipur';" />
+            <div class="p-3 pointer-events-none">
+              <h4 class="text-sm font-semibold text-gray-900">Udaipur — Lakes & Palaces</h4>
+              <p class="text-xs text-gray-500 mt-1">Rajasthan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Page 3: Trip Details / Planner (NEW) -->
+  <div id="page-trip-details" class="page-container hidden min-h-screen bg-gray-50">
+    <div class="max-w-4xl mx-auto p-4 sm:p-8">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <button class="back-to-dashboard-btn text-sm font-medium text-blue-600 hover:text-blue-800 flex items-center">
+          <i data-feather="arrow-left" class="w-4 h-4 mr-1"></i>
+          Back to Dashboard
+        </button>
+        <div class="flex gap-2">
+          <button class="p-2 rounded-full hover:bg-gray-200">
+            <i data-feather="share-2" class="w-5 h-5 text-gray-600"></i>
+          </button>
+          <button class="p-2 rounded-full hover:bg-gray-200">
+            <i data-feather="more-vertical" class="w-5 h-5 text-gray-600"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-3xl font-bold text-gray-900 mb-4">Trip to Rishikesh</h1>
+      
+      <!-- Cover Images -->
+      <div class="grid grid-cols-3 gap-2 h-64 mb-6">
+        <img src="https://images.unsplash.com/photo-1561626315-9f0d52f750b3?auto=format&fit=crop&w=800&q=80" class="col-span-2 row-span-2 h-full w-full object-cover rounded-lg" alt="Rishikesh main">
+        <img src="https://images.unsplash.com/photo-1605540321115-389b8b393582?auto=format&fit=crop&w=400&q=80" class="h-full w-full object-cover rounded-lg" alt="Rishikesh side 1">
+        <img src="https://images.unsplash.com/photo-1588015795243-52c62c0e76a6?auto=format&fit=crop&w=400&q=80" class="h-full w-full object-cover rounded-lg" alt="Rishikesh side 2">
+      </div>
+
+      <!-- Notes -->
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-3">Notes</h2>
+        <textarea class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Write any notes here to get started..."></textarea>
+      </div>
+
+      <!-- Places to Visit -->
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-3">Places to visit</h2>
+        <div class="flex items-center gap-4">
+          <button class="flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50">
+            <img src="https://source.unsplash.com/40x40/?ashram" class="w-10 h-10 rounded-lg object-cover" alt="Ashram">
+            <span>The Beatles Ashram</span>
+          </button>
+          <button class="flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50">
+            <img src="https://source.unsplash.com/40x40/?cafe,india" class="w-10 h-10 rounded-lg object-cover" alt="Cafe">
+            <span>Little Buddha Cafe</span>
+          </button>
+          <button class="w-10 h-10 flex items-center justify-center bg-gray-200 rounded-lg hover:bg-gray-300">
+            <i data-feather="plus" class="w-5 h-5 text-gray-600"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Budgeting -->
+      <div class="mb-8">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-xl font-semibold text-gray-800">Budgeting</h2>
+          <button id="add-expense-btn" class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm font-medium hover:bg-blue-700 flex items-center gap-1">
+            <i data-feather="plus" class="w-4 h-4"></i>
+            Add Expense
+          </button>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-sm border">
+          <div class="text-2xl font-bold text-gray-800">₹15,000.00</div>
+          <p class="text-sm text-gray-500">Total Spent</p>
+        </div>
+      </div>
+
+      <!-- Itinerary -->
+      <div>
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-xl font-semibold text-gray-800">Itinerary</h2>
+          <button class="bg-gray-200 text-gray-800 px-3 py-1 rounded-lg text-sm font-medium hover:bg-gray-300">
+            Add to title
+          </button>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm border text-center">
+          <p class="text-gray-600">Your itinerary is empty.</p>
+          <p class="text-sm text-gray-500 mt-1">Start planning your trip by adding dates, flights, or activities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 4: Destination Details (NEW) -->
+  <div id="page-destination-details" class="page-container hidden min-h-screen bg-white">
+    <div class="max-w-5xl mx-auto">
+      <!-- Header -->
+      <div class="p-4 flex justify-between items-center">
+        <button class="back-to-dashboard-btn text-sm font-medium text-blue-600 hover:text-blue-800 flex items-center">
+          <i data-feather="arrow-left" class="w-4 h-4 mr-1"></i>
+          Back to Dashboard
+        </button>
+        <button class="p-2 rounded-full hover:bg-gray-200">
+          <i data-feather="share-2" class="w-5 h-5 text-gray-600"></i>
+        </button>
+      </div>
+
+      <!-- Cover Image -->
+      <img id="detail-cover-image" src="https://images.unsplash.com/photo-1564501049412-61c2a3083e91?auto=format&fit=crop&w=1770&q=80" alt="Destination Cover" class="w-full h-64 md:h-80 object-cover">
+
+      <div class="p-6 md:p-8">
+        <!-- Title -->
+        <h1 id="detail-title" class="text-3xl font-bold text-gray-900 mb-4">Jaipur — Pink City</h1>
+
+        <!-- General Tips -->
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold text-gray-800 mb-3">General Tips</h2>
+          <!-- This paragraph will be filled by JS -->
+          <p id="detail-tips" class="text-gray-700 leading-relaxed">
+            Loading destination tips...
+          </p>
+        </div>
+
+        <!-- Places -->
+        <div class="mb-8">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">Places to See</h2>
+          <!-- This grid will be filled by JS -->
+          <div id="detail-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Place 1 (Mock) -->
+            <!-- <div class="flex gap-4">
+              <img src="https://source.unsplash.com/100x100/?jaipur,palace" class="w-24 h-24 rounded-lg object-cover" alt="Hawa Mahal">
+              <div>
+                <h3 class="font-semibold text-gray-800">Hawa Mahal</h3>
+                <p class="text-sm text-gray-600 mt-1">Iconic palace with a unique five-story facade, built for royal ladies to observe street festivals.</p>
+                <a href="#" class="text-sm font-medium text-blue-600 hover:underline mt-2 inline-block">Learn more</a>
+              </div>
+            </div> -->
+            <!-- Place 2 (Mock) -->
+            <!-- <div class="flex gap-4">
+              <img src="https://source.unsplash.com/100x100/?jaipur,fort" class="w-24 h-24 rounded-lg object-cover" alt="Amer Fort">
+              <div>
+                <h3 class="font-semibold text-gray-800">Amer Fort</h3>
+                <p class="text-sm text-gray-600 mt-1">A massive, opulent hilltop fort and palace complex overlooking Maota Lake. Famous for its artistic style.</p>
+                <a href="#" class="text-sm font-medium text-blue-600 hover:underline mt-2 inline-block">Learn more</a>
+              </div>
+            </div> -->
+          </div>
+        </div>
+
+        <!-- Map (Placeholder) -->
+        <div>
+          <h2 class="text-xl font-semibold text-gray-800 mb-3">Map</h2>
+          <img src="https://placehold.co/1000x400/e2e8f0/64748b?text=Map+of+Jaipur+with+pins+(Placeholder)" alt="Map Placeholder" class="w-full h-64 object-cover rounded-lg border border-gray-300">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 5: Add Expense Modal (NEW) -->
+  <div id="page-add-expense" class="page-container hidden fixed inset-0 items-center justify-center bg-black/40 z-50">
+    <div class="bg-white rounded-lg max-w-sm w-full p-6 mx-4 shadow-xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Add expense</h3>
+        <button id="close-expense-modal-btn" class="text-gray-600 hover:text-black">
+          <i data-feather="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="expense-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Amount</label>
+          <input type="number" placeholder="₹0.00" required class="mt-1 block w-full border rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Category</label>
+          <select class="mt-1 block w-full border rounded-md px-3 py-2 bg-white focus:ring-blue-500 focus:border-blue-500">
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Accommodation</option>
+            <option>Activities</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-expense-btn" class="px-4 py-2 border rounded-md text-sm font-medium">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Link to the external JavaScript file -->
+  <script src="script.js" defer></script>
+</body>
+</html>
